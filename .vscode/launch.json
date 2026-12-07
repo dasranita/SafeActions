@@ -1,0 +1,34 @@
+{
+  // Run and Debug panel (Ctrl+Shift+D) → pick one → F5
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run app (API + web)",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "serverReadyAction": { "pattern": "Local:\\s+(http://localhost:\\d+)", "uriFormat": "%s", "action": "openExternally" }
+    },
+    {
+      "name": "Debug API server (breakpoints)",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/server/src/index.js",
+      "cwd": "${workspaceFolder}/server",
+      "runtimeArgs": ["--disable-warning=ExperimentalWarning"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Run tests",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["test"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ]
+}
