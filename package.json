@@ -1,0 +1,16 @@
+{
+  "name": "safe-actions",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Recruiting chatbot that can make simple updates, but only what the user may change, and only after they approve it.",
+  "workspaces": ["server", "client"],
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "build": "npm run build -w client",
+    "start": "npm run build && npm start -w server",
+    "test": "npm test -w server",
+    "seed": "npm run seed -w server"
+  }
+}
